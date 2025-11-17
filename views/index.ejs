@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Marksheet</title>
+</head>
+
+<body>
+    <h1>All Student Marksheet</h1>
+    <a href="/add">Add New Student</a>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>English</th>
+            <th>Maths</th>
+            <th>Science</th>
+            <th>Total</th>
+            <th>Percentage</th>
+            <th>Actions</th>
+        </tr>
+
+        <% students.forEach(student=> { %>
+            <tr>
+                <td>
+                    <%= student.name %>
+                </td>
+                <td>
+                    <%= student.rollNo %>
+                </td>
+                <td>
+                    <%= student.english %>
+                </td>
+                <td>
+                    <%= student.maths %>
+                </td>
+                <td>
+                    <%= student.science %>
+                </td>
+                <td>
+                    <%= student.total %>
+                </td>
+                <td>
+                    <%= student.percentage.toFixed(2) %>%
+                </td>
+                <td>
+                    <a href="/edit/<%= student._id %>">Edit</a>
+                    <form method="POST" action="/delete/<%= student._id %>?_method=DELETE" style="display:inline;">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <% }) %>
+    </table>
+</body>
+
+</html>

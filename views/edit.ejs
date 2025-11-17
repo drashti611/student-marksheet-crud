@@ -1,0 +1,11 @@
+<h1>Edit Student Marksheet</h1>
+
+<form method="POST" action="/edit/<%= student._id %>?_method=PUT">
+    Name: <input type="text" name="name" value="<%= student.name %>"><br>
+    Roll No: <input type="number" name="rollNo" value="<%= student.rollNo %>"><br>
+    English: <input type="number" name="english" value="<%= student.english %>"><br>
+    Maths: <input type="number" name="maths" value="<%= student.maths %>"><br>
+    Science: <input type="number" name="science" value="<%= student.science %>"><br>
+
+    <button type="submit">Update</button>
+</form>
